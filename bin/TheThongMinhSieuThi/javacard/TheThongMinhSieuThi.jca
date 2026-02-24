@@ -1,0 +1,2611 @@
+// converted by version  [v3.0.4]
+// on Thu Dec 04 15:56:52 ICT 2025
+
+.package TheThongMinhSieuThi {
+	.aid 0x11:0x22:0x33:0x44:0x55;
+	.version 1.0;
+
+	.imports {
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x1 1.5;		//javacard/framework
+		0xA0:0x0:0x0:0x0:0x62:0x1:0x2 1.5;		//javacard/security
+		0xA0:0x0:0x0:0x0:0x62:0x2:0x1 1.5;		//javacardx/crypto
+		0xA0:0x0:0x0:0x0:0x62:0x0:0x1 1.0;		//java/lang
+	}
+
+	.applet {
+		0x11:0x22:0x33:0x44:0x55:0x1 TheThongMinhSieuThi;
+	}
+
+	.constantPool {
+		// 0
+		instanceFieldRef byte[] TheThongMinhSieuThi/encrypted_info;
+		// 1
+		instanceFieldRef byte[] TheThongMinhSieuThi/pin_hash;
+		// 2
+		instanceFieldRef byte[] TheThongMinhSieuThi/pin_salt;
+		// 3
+		instanceFieldRef byte[] TheThongMinhSieuThi/encrypted_master_key;
+		// 4
+		instanceFieldRef byte[] TheThongMinhSieuThi/aes_iv_master;
+		// 5
+		instanceFieldRef byte[] TheThongMinhSieuThi/aes_iv_data;
+		// 6
+		instanceFieldRef byte[] TheThongMinhSieuThi/balance;
+		// 7
+		instanceFieldRef byte[] TheThongMinhSieuThi/avatar;
+		// 8
+		instanceFieldRef byte[] TheThongMinhSieuThi/avatar_plain;
+		// 9
+		instanceFieldRef byte[] TheThongMinhSieuThi/aes_iv_avatar;
+		// 10
+		instanceFieldRef byte[] TheThongMinhSieuThi/rsa_public_modulus;
+		// 11
+		instanceFieldRef byte[] TheThongMinhSieuThi/rsa_public_exponent;
+		// 12
+		instanceFieldRef byte[] TheThongMinhSieuThi/rsa_private_encrypted;
+		// 13
+		instanceFieldRef byte[] TheThongMinhSieuThi/master_key;
+		// 14
+		instanceFieldRef byte[] TheThongMinhSieuThi/tempBuffer;
+		// 15
+		instanceFieldRef byte[] TheThongMinhSieuThi/aesKeyBuffer;
+		// 16
+		instanceFieldRef byte[] TheThongMinhSieuThi/kdfBuffer;
+		// 17
+		instanceFieldRef byte[] TheThongMinhSieuThi/decryptedPrivateKey;
+		// 18
+		instanceFieldRef boolean[] TheThongMinhSieuThi/pin_verified;
+		// 19
+		instanceFieldRef 1.20 TheThongMinhSieuThi/aesKeyData;
+		// 20
+		instanceFieldRef 1.20 TheThongMinhSieuThi/aesKeyFromPin;
+		// 21
+		instanceFieldRef 2.1 TheThongMinhSieuThi/aesCipher;
+		// 22
+		instanceFieldRef 1.9 TheThongMinhSieuThi/rsaPublicKey;
+		// 23
+		instanceFieldRef 1.8 TheThongMinhSieuThi/rsaPrivateKey;
+		// 24
+		instanceFieldRef 2.1 TheThongMinhSieuThi/rsaCipher;
+		// 25
+		instanceFieldRef 1.11 TheThongMinhSieuThi/sha256;
+		// 26
+		instanceFieldRef 1.14 TheThongMinhSieuThi/random;
+		// 27
+		instanceFieldRef boolean TheThongMinhSieuThi/initialized;
+		// 28
+		instanceFieldRef boolean TheThongMinhSieuThi/block_card;
+		// 29
+		instanceFieldRef byte TheThongMinhSieuThi/pin_counter;
+		// 30
+		instanceFieldRef short TheThongMinhSieuThi/len_info_plain;
+		// 31
+		instanceFieldRef short TheThongMinhSieuThi/clen_info;
+		// 32
+		instanceFieldRef short TheThongMinhSieuThi/len_avatar_plain;
+		// 33
+		instanceFieldRef short TheThongMinhSieuThi/len_avatar;
+		// 34
+		.classRef 1.8;		// javacard/security/RSAPrivateKey
+		// 35
+		.classRef 1.12;		// javacard/security/CryptoException
+		// 36
+		staticMethodRef 0.8.12(SB)[Z;		// javacard/framework/JCSystem.makeTransientBooleanArray(SB)[Z
+		// 37
+		staticMethodRef 1.11.0(BZ)Ljavacard/security/MessageDigest;;		// javacard/security/MessageDigest.getInstance(BZ)Ljavacard/security/MessageDigest;
+			.descriptor	Ljavacard/security/MessageDigest;	1.11;
+
+		// 38
+		staticMethodRef 0.8.13(SB)[B;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+		// 39
+		staticMethodRef 1.14.0(B)Ljavacard/security/RandomData;;		// javacard/security/RandomData.getInstance(B)Ljavacard/security/RandomData;
+			.descriptor	Ljavacard/security/RandomData;	1.14;
+
+		// 40
+		staticMethodRef 1.13.0(BSZ)Ljavacard/security/Key;;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+		// 41
+		virtualMethodRef 1.12.1()S;		// getReason()S
+		// 42
+		staticMethodRef 0.7.1(S)V;		// javacard/framework/ISOException.throwIt(S)V
+		// 43
+		.classRef 1.20;		// javacard/security/AESKey
+		// 44
+		staticMethodRef 0.3.0()V;		// javacard/framework/Applet.<init>()V
+		// 45
+		virtualMethodRef 0.3.1()V;		// register()V
+		// 46
+		virtualMethodRef 1.11.1([BSS[BS)S;		// doFinal([BSS[BS)S
+		// 47
+		virtualMethodRef 1.14.1([BSS)V;		// generateData([BSS)V
+		// 48
+		staticMethodRef TheThongMinhSieuThi/deriveKeyFromPinHashToAesKeyFromPin()V;
+		// 49
+		staticMethodRef TheThongMinhSieuThi/initMasterKeyForNewCard()V;
+		// 50
+		staticMethodRef 0.8.18()V;		// javacard/framework/JCSystem.requestObjectDeletion()V
+		// 51
+		staticMethodRef 0.16.1([BS[BSS)S;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+		// 52
+		virtualMethodRef 1.11.4()V;		// reset()V
+		// 53
+		staticMethodRef 0.16.3([BSSB)S;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+		// 54
+		virtualMethodRef 2.1.4(Ljavacard/security/Key;B[BSS)V;		// init(Ljavacard/security/Key;B[BSS)V
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+		// 55
+		virtualMethodRef 2.1.1([BSS[BS)S;		// doFinal([BSS[BS)S
+		// 56
+		virtualMethodRef 0.3.3()Z;		// selectingApplet()Z
+		// 57
+		virtualMethodRef 0.10.1()[B;		// getBuffer()[B
+		// 58
+		virtualMethodRef 0.10.6()S;		// setIncomingAndReceive()S
+		// 59
+		staticMethodRef TheThongMinhSieuThi/initCustomer(Ljavacard/framework/APDU;S)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 60
+		staticMethodRef TheThongMinhSieuThi/getCustomerInfo(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 61
+		staticMethodRef TheThongMinhSieuThi/checkPin(Ljavacard/framework/APDU;S)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 62
+		staticMethodRef TheThongMinhSieuThi/checkCard(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 63
+		staticMethodRef TheThongMinhSieuThi/clearCard(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 64
+		staticMethodRef TheThongMinhSieuThi/setAvatar(Ljavacard/framework/APDU;S)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 65
+		staticMethodRef TheThongMinhSieuThi/getAvatar(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 66
+		staticMethodRef TheThongMinhSieuThi/commitAvatar(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 67
+		staticMethodRef TheThongMinhSieuThi/changePin(Ljavacard/framework/APDU;S)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 68
+		staticMethodRef TheThongMinhSieuThi/getBalance(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 69
+		staticMethodRef TheThongMinhSieuThi/topUpWithSignature(Ljavacard/framework/APDU;S)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 70
+		staticMethodRef TheThongMinhSieuThi/debitWithSignature(Ljavacard/framework/APDU;S)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 71
+		staticMethodRef TheThongMinhSieuThi/unblockCard(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 72
+		staticMethodRef TheThongMinhSieuThi/updateCustomerInfo(Ljavacard/framework/APDU;S)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 73
+		staticMethodRef TheThongMinhSieuThi/checkAvatarStatus(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 74
+		staticMethodRef TheThongMinhSieuThi/getPublicKey(Ljavacard/framework/APDU;)V;
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+		// 75
+		staticMethodRef 2.1.0(BZ)Ljavacardx/crypto/Cipher;;		// javacardx/crypto/Cipher.getInstance(BZ)Ljavacardx/crypto/Cipher;
+			.descriptor	Ljavacardx/crypto/Cipher;	2.1;
+
+		// 76
+		staticMethodRef TheThongMinhSieuThi/generateRSAKeyPair()V;
+		// 77
+		staticMethodRef TheThongMinhSieuThi/encryptRSAPrivateKey()V;
+		// 78
+		staticMethodRef TheThongMinhSieuThi/encryptInfoBlob([BSS)S;
+		// 79
+		staticMethodRef TheThongMinhSieuThi/<init>()V;
+		// 80
+		staticMethodRef TheThongMinhSieuThi/ensureMasterKeyReady()V;
+		// 81
+		staticMethodRef TheThongMinhSieuThi/decryptInfoBlobTo([B)S;
+		// 82
+		virtualMethodRef 0.10.8(SS)V;		// setOutgoingAndSend(SS)V
+		// 83
+		staticMethodRef TheThongMinhSieuThi/bytesToInt([BS)I;
+		// 84
+		staticMethodRef TheThongMinhSieuThi/createTransactionHash(IBI)S;
+		// 85
+		staticMethodRef TheThongMinhSieuThi/decryptRSAPrivateKey()V;
+		// 86
+		staticMethodRef TheThongMinhSieuThi/restoreRSAPrivateKey()V;
+		// 87
+		staticMethodRef TheThongMinhSieuThi/signHash([BSS[BS)S;
+		// 88
+		staticMethodRef TheThongMinhSieuThi/intToBytes(I[BS)V;
+		// 89
+		.classRef 1.16;		// javacard/security/KeyPair
+		// 90
+		staticMethodRef 1.16.0(BS)V;		// javacard/security/KeyPair.<init>(BS)V
+		// 91
+		virtualMethodRef 1.16.1()V;		// genKeyPair()V
+		// 92
+		virtualMethodRef 1.16.3()Ljavacard/security/PublicKey;;		// getPublic()Ljavacard/security/PublicKey;
+			.descriptor	Ljavacard/security/PublicKey;	1.3;
+
+		// 93
+		virtualMethodRef 1.16.2()Ljavacard/security/PrivateKey;;		// getPrivate()Ljavacard/security/PrivateKey;
+			.descriptor	Ljavacard/security/PrivateKey;	1.2;
+
+		// 94
+		staticFieldRef byte[] TheThongMinhSieuThi/SHA256_HEADER;
+		// 95
+		virtualMethodRef 2.1.3(Ljavacard/security/Key;B)V;		// init(Ljavacard/security/Key;B)V
+			.descriptor	Ljavacard/security/Key;	1.0;
+
+		// 96
+		staticMethodRef 0.16.0([BS[BSS)B;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+		// 97
+		staticMethodRef TheThongMinhSieuThi/unwrapMasterKeyFromCurrentPin()V;
+		// 98
+		staticMethodRef TheThongMinhSieuThi/rewrapMasterKeyWithNewPin()V;
+		// 99
+		.classRef 1.9;		// javacard/security/RSAPublicKey
+		// 100
+		.classRef 3.5;		// java/lang/ArrayIndexOutOfBoundsException
+		// 101
+		.classRef TheThongMinhSieuThi;
+		// 102
+		virtualMethodRef 0.10.7()S;		// setOutgoing()S
+		// 103
+		virtualMethodRef 0.10.9(S)V;		// setOutgoingLength(S)V
+		// 104
+		virtualMethodRef 0.10.5([BSS)V;		// sendBytesLong([BSS)V
+	}
+
+	.class public TheThongMinhSieuThi 0 extends 0.3 {		// extends javacard/framework/Applet
+
+		.fields {
+			private byte[] encrypted_info 0;		// [B
+			private byte[] pin_hash 1;		// [B
+			private byte[] pin_salt 2;		// [B
+			private byte[] encrypted_master_key 3;		// [B
+			private byte[] aes_iv_master 4;		// [B
+			private byte[] aes_iv_data 5;		// [B
+			private byte[] balance 6;		// [B
+			private byte[] avatar_plain 7;		// [B
+			private byte[] avatar 8;		// [B
+			private byte[] aes_iv_avatar 9;		// [B
+			private byte[] rsa_public_modulus 10;		// [B
+			private byte[] rsa_public_exponent 11;		// [B
+			private byte[] rsa_private_encrypted 12;		// [B
+			private 1.9 rsaPublicKey 13;		// Ljavacard/security/RSAPublicKey;
+			private 1.8 rsaPrivateKey 14;		// Ljavacard/security/RSAPrivateKey;
+			private 2.1 rsaCipher 15;		// Ljavacardx/crypto/Cipher;
+			private 1.20 aesKeyData 16;		// Ljavacard/security/AESKey;
+			private 1.20 aesKeyFromPin 17;		// Ljavacard/security/AESKey;
+			private 2.1 aesCipher 18;		// Ljavacardx/crypto/Cipher;
+			private 1.11 sha256 19;		// Ljavacard/security/MessageDigest;
+			private 1.14 random 20;		// Ljavacard/security/RandomData;
+			private byte[] master_key 21;		// [B
+			private byte[] tempBuffer 22;		// [B
+			private byte[] aesKeyBuffer 23;		// [B
+			private byte[] kdfBuffer 24;		// [B
+			private byte[] decryptedPrivateKey 25;		// [B
+			private boolean[] pin_verified 26;		// [Z
+			private short len_info_plain 27;		// S
+			private short clen_info 28;		// S
+			private short len_avatar_plain 29;		// S
+			private short len_avatar 30;		// S
+			private boolean initialized 31;		// Z
+			private boolean block_card 32;		// Z
+			private byte pin_counter 33;		// B
+			private static final byte INS_INIT_CUSTOMER = 16;		// B
+			private static final byte INS_UNBLOCK_CARD = 17;		// B
+			private static final byte INS_GETINFO = 19;		// B
+			private static final byte INS_UPDATE_INFO = 20;		// B
+			private static final byte INS_CHECK_CARD = 24;		// B
+			private static final byte INS_CLEAR_CARD = 25;		// B
+			private static final byte INS_CHECK_PIN = 32;		// B
+			private static final byte INS_SET_AVATAR = 33;		// B
+			private static final byte INS_GET_AVATAR = 34;		// B
+			private static final byte INS_CHANGE_PIN = 35;		// B
+			private static final byte INS_GET_BALANCE = 36;		// B
+			private static final byte INS_TOP_UP = 37;		// B
+			private static final byte INS_DEBIT = 38;		// B
+			private static final byte INS_COMMIT_AVATAR = 39;		// B
+			private static final byte INS_CHECK_AVATAR = 40;		// B
+			private static final byte INS_GET_PUBKEY = 41;		// B
+			private static final byte ALG_RSA_SHA256_PKCS1 = 14;		// B
+			private static final byte[] SHA256_HEADER = {48,49,48,13,6,9,96,-122,72,1,101,3,4,2,1,5,0,4,32};		// [B
+			private static final short SW_PIN_VERIFICATION_REQUIRED = 25344;		// S
+			private static final short SW_PIN_BLOCKED = 27011;		// S
+			private static final short SW_REFERENCE_DATA_NOT_FOUND = 27272;		// S
+			private static final short SW_DATA_INVALID = 27012;		// S
+		}
+
+		.publicMethodTable 7 {
+			equals(Ljava/lang/Object;)Z;
+			register()V;
+			register([BSB)V;
+			selectingApplet()Z;
+			deselect()V;
+			getShareableInterfaceObject(Ljavacard/framework/AID;B)Ljavacard/framework/Shareable;;
+			select()Z;
+			process(Ljavacard/framework/APDU;)V;
+		}
+
+		.packageMethodTable 0 {
+		}
+
+		.method public static install([BSB)V 0 {
+			.stack 2;
+			.locals 0;
+
+				L0:	new 101;		// TheThongMinhSieuThi/TheThongMinhSieuThi
+					dup;
+					invokespecial 79;		// TheThongMinhSieuThi/TheThongMinhSieuThi.<init>()V
+					pop;
+					return;
+		}
+
+		.method public <init>()V 1 {
+			.stack 6;
+			.locals 1;
+
+				L0:	aload_0;
+					invokespecial 44;		// javacard/framework/Applet.<init>()V
+					aload_0;
+					invokevirtual 45;		// register()V
+					aload_0;
+					sspush 256;
+					newarray 11;
+					putfield_a 0;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.encrypted_info
+					aload_0;
+					bspush 32;
+					newarray 11;
+					putfield_a 1;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_hash
+					aload_0;
+					bspush 16;
+					newarray 11;
+					putfield_a 2;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_salt
+					aload_0;
+					bspush 32;
+					newarray 11;
+					putfield_a 3;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.encrypted_master_key
+					aload_0;
+					bspush 16;
+					newarray 11;
+					putfield_a 4;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_master
+					aload_0;
+					bspush 16;
+					newarray 11;
+					putfield_a 5;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_data
+					aload_0;
+					sconst_4;
+					newarray 11;
+					putfield_a 6;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.balance
+					aload_0;
+					sspush 6144;
+					newarray 11;
+					putfield_a 7;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar
+					aload_0;
+					sspush 6144;
+					newarray 11;
+					putfield_a 8;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar_plain
+					aload_0;
+					bspush 16;
+					newarray 11;
+					putfield_a 9;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_avatar
+					aload_0;
+					sspush 128;
+					newarray 11;
+					putfield_a 10;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsa_public_modulus
+					aload_0;
+					sconst_3;
+					newarray 11;
+					putfield_a 11;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsa_public_exponent
+					aload_0;
+					sspush 272;
+					newarray 11;
+					putfield_a 12;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsa_private_encrypted
+					aload_0;
+					bspush 16;
+					sconst_2;
+					invokestatic 38;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 13;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.master_key
+					aload_0;
+					sspush 512;
+					sconst_2;
+					invokestatic 38;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					aload_0;
+					bspush 32;
+					sconst_2;
+					invokestatic 38;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 15;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyBuffer
+					aload_0;
+					bspush 48;
+					sconst_2;
+					invokestatic 38;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 16;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.kdfBuffer
+					aload_0;
+					sspush 272;
+					sconst_2;
+					invokestatic 38;		// javacard/framework/JCSystem.makeTransientByteArray(SB)[B
+					putfield_a 17;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.decryptedPrivateKey
+					aload_0;
+					sconst_1;
+					sconst_2;
+					invokestatic 36;		// javacard/framework/JCSystem.makeTransientBooleanArray(SB)[Z
+					putfield_a 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+				L1:	aload_0;
+					bspush 15;
+					sspush 128;
+					sconst_0;
+					invokestatic 40;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+					checkcast 0 43;		// T_CLASSORINTERFACE javacard/security/AESKey
+					putfield_a 19;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyData
+					aload_0;
+					bspush 15;
+					sspush 128;
+					sconst_0;
+					invokestatic 40;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+					checkcast 0 43;		// T_CLASSORINTERFACE javacard/security/AESKey
+					putfield_a 20;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyFromPin
+					aload_0;
+					bspush 13;
+					sconst_0;
+					invokestatic 75;		// javacardx/crypto/Cipher.getInstance(BZ)Ljavacardx/crypto/Cipher;
+					putfield_a 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					aload_0;
+					sconst_4;
+					sspush 1024;
+					sconst_0;
+					invokestatic 40;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+					checkcast 0 99;		// T_CLASSORINTERFACE javacard/security/RSAPublicKey
+					putfield_a 22;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaPublicKey
+					aload_0;
+					sconst_5;
+					sspush 1024;
+					sconst_0;
+					invokestatic 40;		// javacard/security/KeyBuilder.buildKey(BSZ)Ljavacard/security/Key;
+					checkcast 0 34;		// T_CLASSORINTERFACE javacard/security/RSAPrivateKey
+					putfield_a 23;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaPrivateKey
+					aload_0;
+					bspush 10;
+					sconst_0;
+					invokestatic 75;		// javacardx/crypto/Cipher.getInstance(BZ)Ljavacardx/crypto/Cipher;
+					putfield_a 24;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaCipher
+					aload_0;
+					sconst_4;
+					sconst_0;
+					invokestatic 37;		// javacard/security/MessageDigest.getInstance(BZ)Ljavacard/security/MessageDigest;
+					putfield_a 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					aload_0;
+					sconst_2;
+					invokestatic 39;		// javacard/security/RandomData.getInstance(B)Ljavacard/security/RandomData;
+					putfield_a 26;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.random
+				L2:	goto L5;
+				L3:	astore_1;
+				L4:	aload_1;
+					invokevirtual 41;		// getReason()S
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L5:	aload_0;
+					sconst_0;
+					putfield_b 27;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.initialized
+					aload_0;
+					sconst_0;
+					putfield_b 28;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.block_card
+					aload_0;
+					sconst_3;
+					putfield_b 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+					getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					sconst_0;
+					bastore;
+					sconst_4;
+					newarray 11;
+					dup;
+					sconst_0;
+					bspush 49;
+					bastore;
+					dup;
+					sconst_1;
+					bspush 50;
+					bastore;
+					dup;
+					sconst_2;
+					bspush 51;
+					bastore;
+					dup;
+					sconst_3;
+					bspush 52;
+					bastore;
+					astore_1;
+				L6:	getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					aload_1;
+					sconst_0;
+					sconst_4;
+					getfield_a_this 1;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_hash
+					sconst_0;
+					invokevirtual 46;		// doFinal([BSS[BS)S
+					pop;
+					getfield_a_this 26;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.random
+					getfield_a_this 2;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_salt
+					sconst_0;
+					bspush 16;
+					invokevirtual 47;		// generateData([BSS)V
+					getfield_a_this 26;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.random
+					getfield_a_this 4;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_master
+					sconst_0;
+					bspush 16;
+					invokevirtual 47;		// generateData([BSS)V
+					getfield_a_this 26;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.random
+					getfield_a_this 5;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_data
+					sconst_0;
+					bspush 16;
+					invokevirtual 47;		// generateData([BSS)V
+					aload_0;
+					invokespecial 48;		// TheThongMinhSieuThi/TheThongMinhSieuThi.deriveKeyFromPinHashToAesKeyFromPin()V
+					aload_0;
+					invokespecial 49;		// TheThongMinhSieuThi/TheThongMinhSieuThi.initMasterKeyForNewCard()V
+					invokestatic 50;		// javacard/framework/JCSystem.requestObjectDeletion()V
+					return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L1 L2 L3 35;
+			}
+		}
+
+		.method private deriveKeyFromPinHashToAesKeyFromPin()V {
+			.stack 6;
+			.locals 2;
+
+				L0:	getfield_a_this 1;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_hash
+					sconst_0;
+					getfield_a_this 16;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.kdfBuffer
+					sconst_0;
+					bspush 32;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getfield_a_this 2;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_salt
+					sconst_0;
+					getfield_a_this 16;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.kdfBuffer
+					bspush 32;
+					bspush 16;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					invokevirtual 52;		// reset()V
+					getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					getfield_a_this 16;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.kdfBuffer
+					sconst_0;
+					bspush 48;
+					getfield_a_this 15;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyBuffer
+					sconst_0;
+					invokevirtual 46;		// doFinal([BSS[BS)S
+					pop;
+					sspush 400;
+					sstore_1;
+				L1:	sconst_0;
+					sstore_2;
+				L2:	sload_2;
+					sload_1;
+					if_scmpge L4;
+				L3:	getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					invokevirtual 52;		// reset()V
+					getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					getfield_a_this 15;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyBuffer
+					sconst_0;
+					bspush 32;
+					getfield_a_this 15;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyBuffer
+					sconst_0;
+					invokevirtual 46;		// doFinal([BSS[BS)S
+					pop;
+					sinc 2 1;
+					goto L2;
+				L4:	getfield_a_this 20;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyFromPin
+					getfield_a_this 15;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyBuffer
+					sconst_0;
+					invokeinterface 3 43 4;		// javacard/security/AESKey
+					return;
+		}
+
+		.method private initMasterKeyForNewCard()V {
+			.stack 6;
+			.locals 0;
+
+				L0:	getfield_a_this 26;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.random
+					getfield_a_this 13;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.master_key
+					sconst_0;
+					bspush 16;
+					invokevirtual 47;		// generateData([BSS)V
+					getfield_a_this 13;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.master_key
+					sconst_0;
+					getfield_a_this 15;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyBuffer
+					sconst_0;
+					bspush 16;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getfield_a_this 15;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyBuffer
+					bspush 16;
+					bspush 16;
+					bspush 16;
+					invokestatic 53;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 20;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyFromPin
+					sconst_2;
+					getfield_a_this 4;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_master
+					sconst_0;
+					bspush 16;
+					invokevirtual 54;		// init(Ljavacard/security/Key;B[BSS)V
+					getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 15;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyBuffer
+					sconst_0;
+					bspush 32;
+					getfield_a_this 3;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.encrypted_master_key
+					sconst_0;
+					invokevirtual 55;		// doFinal([BSS[BS)S
+					pop;
+					getfield_a_this 19;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyData
+					getfield_a_this 13;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.master_key
+					sconst_0;
+					invokeinterface 3 43 4;		// javacard/security/AESKey
+					return;
+		}
+
+		.method private unwrapMasterKeyFromCurrentPin()V {
+			.stack 6;
+			.locals 1;
+
+				L0:	getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 20;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyFromPin
+					sconst_1;
+					getfield_a_this 4;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_master
+					sconst_0;
+					bspush 16;
+					invokevirtual 54;		// init(Ljavacard/security/Key;B[BSS)V
+					getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 3;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.encrypted_master_key
+					sconst_0;
+					bspush 32;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					invokevirtual 55;		// doFinal([BSS[BS)S
+					pop;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					bspush 31;
+					baload;
+					sstore_1;
+				L1:	sload_1;
+					sconst_1;
+					if_scmplt L3;
+				L2:	sload_1;
+					bspush 16;
+					if_scmple L4;
+				L3:	getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					sconst_0;
+					bastore;
+					sspush 27012;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L4:	getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					getfield_a_this 13;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.master_key
+					sconst_0;
+					bspush 16;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getfield_a_this 19;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyData
+					getfield_a_this 13;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.master_key
+					sconst_0;
+					invokeinterface 3 43 4;		// javacard/security/AESKey
+					return;
+		}
+
+		.method private rewrapMasterKeyWithNewPin()V {
+			.stack 6;
+			.locals 0;
+
+				L0:	getfield_a_this 13;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.master_key
+					sconst_0;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					bspush 16;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					bspush 16;
+					bspush 16;
+					bspush 16;
+					invokestatic 53;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 20;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyFromPin
+					sconst_2;
+					getfield_a_this 4;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_master
+					sconst_0;
+					bspush 16;
+					invokevirtual 54;		// init(Ljavacard/security/Key;B[BSS)V
+					getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					bspush 32;
+					getfield_a_this 3;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.encrypted_master_key
+					sconst_0;
+					invokevirtual 55;		// doFinal([BSS[BS)S
+					pop;
+					return;
+		}
+
+		.method public process(Ljavacard/framework/APDU;)V 7 {
+			.stack 3;
+			.locals 3;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_0;
+					invokevirtual 56;		// selectingApplet()Z
+					ifeq L2;
+				L1:	return;
+				L2:	aload_1;
+					invokevirtual 57;		// getBuffer()[B
+					astore_2;
+				L3:	aload_2;
+					sconst_1;
+					baload;
+					sstore_3;
+				L4:	sconst_0;
+					sstore 4;
+				L5:	sload_3;
+					stableswitch L7 16 38 L6 L7 L7 L7 L6 L7 L7 L7 L7 L7 L7 L7 L7 L7 L7 L7 L6 L6 L7 L6 L7 L6 L6;
+				L6:	aload_1;
+					invokevirtual 58;		// setIncomingAndReceive()S
+					sstore 4;
+					goto L7;
+				L7:	sload_3;
+					stableswitch L24 16 41 L8 L20 L24 L9 L21 L24 L24 L24 L11 L12 L24 L24 L24 L24 L24 L24 L10 L13 L14 L16 L17 L18 L19 L15 L22 L23;
+				L8:	aload_0;
+					aload_1;
+					sload 4;
+					invokespecial 59;		// TheThongMinhSieuThi/TheThongMinhSieuThi.initCustomer(Ljavacard/framework/APDU;S)V
+					goto L25;
+				L9:	aload_0;
+					aload_1;
+					invokespecial 60;		// TheThongMinhSieuThi/TheThongMinhSieuThi.getCustomerInfo(Ljavacard/framework/APDU;)V
+					goto L25;
+				L10:	aload_0;
+					aload_1;
+					sload 4;
+					invokespecial 61;		// TheThongMinhSieuThi/TheThongMinhSieuThi.checkPin(Ljavacard/framework/APDU;S)V
+					goto L25;
+				L11:	aload_0;
+					aload_1;
+					invokespecial 62;		// TheThongMinhSieuThi/TheThongMinhSieuThi.checkCard(Ljavacard/framework/APDU;)V
+					goto L25;
+				L12:	aload_0;
+					aload_1;
+					invokespecial 63;		// TheThongMinhSieuThi/TheThongMinhSieuThi.clearCard(Ljavacard/framework/APDU;)V
+					goto L25;
+				L13:	aload_0;
+					aload_1;
+					sload 4;
+					invokespecial 64;		// TheThongMinhSieuThi/TheThongMinhSieuThi.setAvatar(Ljavacard/framework/APDU;S)V
+					goto L25;
+				L14:	aload_0;
+					aload_1;
+					invokespecial 65;		// TheThongMinhSieuThi/TheThongMinhSieuThi.getAvatar(Ljavacard/framework/APDU;)V
+					goto L25;
+				L15:	aload_0;
+					aload_1;
+					invokespecial 66;		// TheThongMinhSieuThi/TheThongMinhSieuThi.commitAvatar(Ljavacard/framework/APDU;)V
+					goto L25;
+				L16:	aload_0;
+					aload_1;
+					sload 4;
+					invokespecial 67;		// TheThongMinhSieuThi/TheThongMinhSieuThi.changePin(Ljavacard/framework/APDU;S)V
+					goto L25;
+				L17:	aload_0;
+					aload_1;
+					invokespecial 68;		// TheThongMinhSieuThi/TheThongMinhSieuThi.getBalance(Ljavacard/framework/APDU;)V
+					goto L25;
+				L18:	aload_0;
+					aload_1;
+					sload 4;
+					invokespecial 69;		// TheThongMinhSieuThi/TheThongMinhSieuThi.topUpWithSignature(Ljavacard/framework/APDU;S)V
+					goto L25;
+				L19:	aload_0;
+					aload_1;
+					sload 4;
+					invokespecial 70;		// TheThongMinhSieuThi/TheThongMinhSieuThi.debitWithSignature(Ljavacard/framework/APDU;S)V
+					goto L25;
+				L20:	aload_0;
+					aload_1;
+					invokespecial 71;		// TheThongMinhSieuThi/TheThongMinhSieuThi.unblockCard(Ljavacard/framework/APDU;)V
+					goto L25;
+				L21:	aload_0;
+					aload_1;
+					sload 4;
+					invokespecial 72;		// TheThongMinhSieuThi/TheThongMinhSieuThi.updateCustomerInfo(Ljavacard/framework/APDU;S)V
+					goto L25;
+				L22:	aload_0;
+					aload_1;
+					invokespecial 73;		// TheThongMinhSieuThi/TheThongMinhSieuThi.checkAvatarStatus(Ljavacard/framework/APDU;)V
+					goto L25;
+				L23:	aload_0;
+					aload_1;
+					invokespecial 74;		// TheThongMinhSieuThi/TheThongMinhSieuThi.getPublicKey(Ljavacard/framework/APDU;)V
+					goto L25;
+				L24:	sspush 27904;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L25:	return;
+		}
+
+		.method private initCustomer(Ljavacard/framework/APDU;S)V {
+			.stack 6;
+			.locals 4;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	getfield_b_this 27;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.initialized
+					ifeq L2;
+				L1:	sspush 27013;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	aload_1;
+					invokevirtual 57;		// getBuffer()[B
+					astore_3;
+				L3:	aload_3;
+					sconst_5;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					sload_2;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					sconst_m1;
+					sstore 4;
+				L4:	sconst_0;
+					sstore 5;
+				L5:	sload 5;
+					sload_2;
+					if_scmpge L9;
+				L6:	getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sload 5;
+					baload;
+					bspush 46;
+					if_scmpne L8;
+				L7:	sload 5;
+					sstore 4;
+				L8:	sinc 5 1;
+					goto L5;
+				L9:	sload 4;
+					ifle L11;
+				L10:	sload 4;
+					sload_2;
+					sconst_1;
+					ssub;
+					if_scmplt L12;
+				L11:	sspush 27264;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L12:	aload_0;
+					sload 4;
+					putfield_s 30;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_info_plain
+					sload_2;
+					sload 4;
+					ssub;
+					sconst_1;
+					ssub;
+					sstore 5;
+				L13:	getfield_s_this 30;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_info_plain
+					ifle L17;
+				L14:	getfield_s_this 30;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_info_plain
+					sspush 240;
+					if_scmpgt L17;
+				L15:	sload 5;
+					ifle L17;
+				L16:	sload 5;
+					bspush 32;
+					if_scmple L18;
+				L17:	sspush 26368;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L18:	sload 4;
+					sconst_1;
+					sadd;
+					sstore 6;
+				L19:	getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					invokevirtual 52;		// reset()V
+					getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sload 6;
+					sload 5;
+					getfield_a_this 1;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_hash
+					sconst_0;
+					invokevirtual 46;		// doFinal([BSS[BS)S
+					pop;
+					aload_0;
+					invokespecial 48;		// TheThongMinhSieuThi/TheThongMinhSieuThi.deriveKeyFromPinHashToAesKeyFromPin()V
+					aload_0;
+					invokespecial 49;		// TheThongMinhSieuThi/TheThongMinhSieuThi.initMasterKeyForNewCard()V
+					aload_0;
+					invokespecial 76;		// TheThongMinhSieuThi/TheThongMinhSieuThi.generateRSAKeyPair()V
+					aload_0;
+					invokespecial 77;		// TheThongMinhSieuThi/TheThongMinhSieuThi.encryptRSAPrivateKey()V
+					aload_0;
+					aload_0;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					getfield_s_this 30;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_info_plain
+					invokespecial 78;		// TheThongMinhSieuThi/TheThongMinhSieuThi.encryptInfoBlob([BSS)S
+					putfield_s 31;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.clen_info
+					aload_0;
+					sconst_1;
+					putfield_b 27;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.initialized
+					aload_0;
+					sconst_0;
+					putfield_b 28;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.block_card
+					aload_0;
+					sconst_3;
+					putfield_b 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+					getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					sconst_1;
+					bastore;
+					return;
+		}
+
+		.method private getCustomerInfo(Ljavacard/framework/APDU;)V {
+			.stack 3;
+			.locals 2;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	getfield_b_this 27;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.initialized
+					ifeq L2;
+				L1:	getfield_b_this 28;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.block_card
+					ifeq L3;
+				L2:	sspush 27013;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L3:	getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					baload;
+					ifne L5;
+				L4:	sspush 25344;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L5:	aload_0;
+					invokespecial 80;		// TheThongMinhSieuThi/TheThongMinhSieuThi.ensureMasterKeyReady()V
+					aload_1;
+					invokevirtual 57;		// getBuffer()[B
+					astore_2;
+				L6:	aload_0;
+					aload_2;
+					invokespecial 81;		// TheThongMinhSieuThi/TheThongMinhSieuThi.decryptInfoBlobTo([B)S
+					sstore_3;
+				L7:	aload_1;
+					sconst_0;
+					sload_3;
+					invokevirtual 82;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+		.method private updateCustomerInfo(Ljavacard/framework/APDU;S)V {
+			.stack 5;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	getfield_b_this 27;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.initialized
+					ifne L2;
+				L1:	sspush 27013;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					baload;
+					ifne L4;
+				L3:	sspush 25344;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L4:	aload_1;
+					invokevirtual 57;		// getBuffer()[B
+					astore_3;
+				L5:	aload_3;
+					sconst_5;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					sload_2;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					aload_0;
+					sload_2;
+					putfield_s 30;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_info_plain
+					getfield_s_this 30;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_info_plain
+					ifle L7;
+				L6:	getfield_s_this 30;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_info_plain
+					sspush 240;
+					if_scmple L8;
+				L7:	sspush 26368;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L8:	aload_0;
+					aload_0;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					getfield_s_this 30;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_info_plain
+					invokespecial 78;		// TheThongMinhSieuThi/TheThongMinhSieuThi.encryptInfoBlob([BSS)S
+					putfield_s 31;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.clen_info
+					return;
+		}
+
+		.method private topUpWithSignature(Ljavacard/framework/APDU;S)V {
+			.stack 6;
+			.locals 9;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	getfield_b_this 27;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.initialized
+					ifeq L2;
+				L1:	getfield_b_this 28;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.block_card
+					ifeq L3;
+				L2:	sspush 27011;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L3:	getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					baload;
+					ifne L5;
+				L4:	sspush 25344;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L5:	aload_0;
+					invokespecial 80;		// TheThongMinhSieuThi/TheThongMinhSieuThi.ensureMasterKeyReady()V
+					aload_1;
+					invokevirtual 57;		// getBuffer()[B
+					astore_3;
+				L6:	sload_2;
+					bspush 8;
+					if_scmpeq L8;
+				L7:	sspush 26368;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L8:	aload_0;
+					aload_3;
+					sconst_5;
+					invokespecial 83;		// TheThongMinhSieuThi/TheThongMinhSieuThi.bytesToInt([BS)I
+					istore 4;
+				L9:	aload_0;
+					aload_3;
+					bspush 9;
+					invokespecial 83;		// TheThongMinhSieuThi/TheThongMinhSieuThi.bytesToInt([BS)I
+					istore 6;
+				L10:	iload 4;
+					iconst_0;
+					icmp;
+					ifgt L12;
+				L11:	sspush 27264;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L12:	aload_0;
+					iload 4;
+					sconst_1;
+					iload 6;
+					invokespecial 84;		// TheThongMinhSieuThi/TheThongMinhSieuThi.createTransactionHash(IBI)S
+					sstore 8;
+				L13:	aload_0;
+					invokespecial 85;		// TheThongMinhSieuThi/TheThongMinhSieuThi.decryptRSAPrivateKey()V
+					aload_0;
+					invokespecial 86;		// TheThongMinhSieuThi/TheThongMinhSieuThi.restoreRSAPrivateKey()V
+					aload_0;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					sload 8;
+					aload_3;
+					sconst_0;
+					invokespecial 87;		// TheThongMinhSieuThi/TheThongMinhSieuThi.signHash([BSS[BS)S
+					sstore 9;
+				L14:	aload_0;
+					getfield_a_this 6;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.balance
+					sconst_0;
+					invokespecial 83;		// TheThongMinhSieuThi/TheThongMinhSieuThi.bytesToInt([BS)I
+					istore 10;
+				L15:	aload_0;
+					iload 10;
+					iload 4;
+					iadd;
+					getfield_a_this 6;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.balance
+					sconst_0;
+					invokespecial 88;		// TheThongMinhSieuThi/TheThongMinhSieuThi.intToBytes(I[BS)V
+					aload_1;
+					sconst_0;
+					sload 9;
+					invokevirtual 82;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+		.method private debitWithSignature(Ljavacard/framework/APDU;S)V {
+			.stack 6;
+			.locals 9;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	getfield_b_this 27;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.initialized
+					ifeq L2;
+				L1:	getfield_b_this 28;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.block_card
+					ifeq L3;
+				L2:	sspush 27011;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L3:	getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					baload;
+					ifne L5;
+				L4:	sspush 25344;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L5:	aload_0;
+					invokespecial 80;		// TheThongMinhSieuThi/TheThongMinhSieuThi.ensureMasterKeyReady()V
+					aload_1;
+					invokevirtual 57;		// getBuffer()[B
+					astore_3;
+				L6:	sload_2;
+					bspush 8;
+					if_scmpeq L8;
+				L7:	sspush 26368;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L8:	aload_0;
+					aload_3;
+					sconst_5;
+					invokespecial 83;		// TheThongMinhSieuThi/TheThongMinhSieuThi.bytesToInt([BS)I
+					istore 4;
+				L9:	aload_0;
+					aload_3;
+					bspush 9;
+					invokespecial 83;		// TheThongMinhSieuThi/TheThongMinhSieuThi.bytesToInt([BS)I
+					istore 6;
+				L10:	iload 4;
+					iconst_0;
+					icmp;
+					ifgt L12;
+				L11:	sspush 27264;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L12:	aload_0;
+					getfield_a_this 6;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.balance
+					sconst_0;
+					invokespecial 83;		// TheThongMinhSieuThi/TheThongMinhSieuThi.bytesToInt([BS)I
+					istore 8;
+				L13:	iload 4;
+					iload 8;
+					icmp;
+					ifle L15;
+				L14:	sspush 27013;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L15:	aload_0;
+					iload 4;
+					sconst_2;
+					iload 6;
+					invokespecial 84;		// TheThongMinhSieuThi/TheThongMinhSieuThi.createTransactionHash(IBI)S
+					sstore 10;
+				L16:	aload_0;
+					invokespecial 85;		// TheThongMinhSieuThi/TheThongMinhSieuThi.decryptRSAPrivateKey()V
+					aload_0;
+					invokespecial 86;		// TheThongMinhSieuThi/TheThongMinhSieuThi.restoreRSAPrivateKey()V
+					aload_0;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					sload 10;
+					aload_3;
+					sconst_0;
+					invokespecial 87;		// TheThongMinhSieuThi/TheThongMinhSieuThi.signHash([BSS[BS)S
+					sstore 11;
+				L17:	aload_0;
+					iload 8;
+					iload 4;
+					isub;
+					getfield_a_this 6;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.balance
+					sconst_0;
+					invokespecial 88;		// TheThongMinhSieuThi/TheThongMinhSieuThi.intToBytes(I[BS)V
+					aload_1;
+					sconst_0;
+					sload 11;
+					invokevirtual 82;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+		.method private encryptInfoBlob([BSS)S {
+			.stack 6;
+			.locals 3;
+
+				L0:	bspush 16;
+					sstore 4;
+				L1:	sload 4;
+					sload_3;
+					sload 4;
+					srem;
+					ssub;
+					sstore 5;
+				L2:	sload 5;
+					ifne L4;
+				L3:	sload 4;
+					sstore 5;
+				L4:	sload_3;
+					sload 5;
+					sadd;
+					sstore 6;
+				L5:	sload 6;
+					getfield_a_this 0;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.encrypted_info
+					arraylength;
+					if_scmple L7;
+				L6:	sspush 26368;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L7:	aload_1;
+					sload_2;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					sload_3;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sload_3;
+					sload 5;
+					sload 5;
+					s2b;
+					invokestatic 53;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 19;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyData
+					sconst_2;
+					getfield_a_this 5;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_data
+					sconst_0;
+					bspush 16;
+					invokevirtual 54;		// init(Ljavacard/security/Key;B[BSS)V
+					getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					sload 6;
+					getfield_a_this 0;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.encrypted_info
+					sconst_0;
+					invokevirtual 55;		// doFinal([BSS[BS)S
+					pop;
+					sload 6;
+					sreturn;
+		}
+
+		.method private decryptInfoBlobTo([B)S {
+			.stack 6;
+			.locals 3;
+
+				L0:	getfield_s_this 31;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.clen_info
+					ifne L2;
+				L1:	sspush 27272;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	bspush 16;
+					sstore_2;
+				L3:	getfield_s_this 31;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.clen_info
+					sload_2;
+					srem;
+					ifeq L5;
+				L4:	sspush 27012;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L5:	getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 19;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyData
+					sconst_1;
+					getfield_a_this 5;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_data
+					sconst_0;
+					bspush 16;
+					invokevirtual 54;		// init(Ljavacard/security/Key;B[BSS)V
+					getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 0;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.encrypted_info
+					sconst_0;
+					getfield_s_this 31;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.clen_info
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					invokevirtual 55;		// doFinal([BSS[BS)S
+					pop;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					getfield_s_this 31;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.clen_info
+					sconst_1;
+					ssub;
+					baload;
+					sstore_3;
+				L6:	sload_3;
+					sconst_1;
+					if_scmplt L8;
+				L7:	sload_3;
+					sload_2;
+					if_scmple L9;
+				L8:	sspush 27012;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L9:	getfield_s_this 31;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.clen_info
+					sload_3;
+					ssub;
+					sstore 4;
+				L10:	sload 4;
+					getfield_s_this 30;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_info_plain
+					if_scmpeq L12;
+				L11:	sspush 27012;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L12:	getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					aload_1;
+					sconst_0;
+					sload 4;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					sload 4;
+					sreturn;
+		}
+
+		.method private generateRSAKeyPair()V {
+			.stack 4;
+			.locals 1;
+
+				L0:	new 89;		// javacard/security/KeyPair
+					dup;
+					sconst_1;
+					sspush 1024;
+					invokespecial 90;		// javacard/security/KeyPair.<init>(BS)V
+					astore_1;
+				L1:	aload_1;
+					invokevirtual 91;		// genKeyPair()V
+					aload_0;
+					aload_1;
+					invokevirtual 92;		// getPublic()Ljavacard/security/PublicKey;
+					checkcast 0 99;		// T_CLASSORINTERFACE javacard/security/RSAPublicKey
+					putfield_a 22;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaPublicKey
+					aload_0;
+					aload_1;
+					invokevirtual 93;		// getPrivate()Ljavacard/security/PrivateKey;
+					checkcast 0 34;		// T_CLASSORINTERFACE javacard/security/RSAPrivateKey
+					putfield_a 23;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaPrivateKey
+					getfield_a_this 22;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaPublicKey
+					getfield_a_this 10;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsa_public_modulus
+					sconst_0;
+					invokeinterface 3 99 5;		// javacard/security/RSAPublicKey
+					pop;
+					getfield_a_this 22;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaPublicKey
+					getfield_a_this 11;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsa_public_exponent
+					sconst_0;
+					invokeinterface 3 99 4;		// javacard/security/RSAPublicKey
+					pop;
+				L2:	goto L5;
+				L3:	astore_1;
+				L4:	aload_1;
+					invokevirtual 41;		// getReason()S
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L5:	return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L0 L2 L3 35;
+			}
+		}
+
+		.method private encryptRSAPrivateKey()V {
+			.stack 6;
+			.locals 5;
+
+				L0:	sconst_0;
+					sstore_1;
+				L1:	sload_1;
+					getfield_a_this 23;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaPrivateKey
+					getfield_a_this 17;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.decryptedPrivateKey
+					sload_1;
+					invokeinterface 3 34 5;		// javacard/security/RSAPrivateKey
+					sadd;
+					sstore_1;
+					sload_1;
+					getfield_a_this 23;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaPrivateKey
+					getfield_a_this 17;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.decryptedPrivateKey
+					sload_1;
+					invokeinterface 3 34 4;		// javacard/security/RSAPrivateKey
+					sadd;
+					sstore_1;
+					sload_1;
+					sstore_2;
+				L2:	bspush 16;
+					sstore_3;
+				L3:	sload_3;
+					sload_2;
+					sload_3;
+					srem;
+					ssub;
+					sstore 4;
+				L4:	sload 4;
+					ifne L6;
+				L5:	sload_3;
+					sstore 4;
+				L6:	sload_2;
+					sload 4;
+					sadd;
+					sstore 5;
+				L7:	getfield_a_this 17;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.decryptedPrivateKey
+					sload_2;
+					sload 4;
+					sload 4;
+					s2b;
+					invokestatic 53;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 19;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyData
+					sconst_2;
+					getfield_a_this 5;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_data
+					sconst_0;
+					bspush 16;
+					invokevirtual 54;		// init(Ljavacard/security/Key;B[BSS)V
+					getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 17;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.decryptedPrivateKey
+					sconst_0;
+					sload 5;
+					getfield_a_this 12;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsa_private_encrypted
+					sconst_0;
+					invokevirtual 55;		// doFinal([BSS[BS)S
+					pop;
+					return;
+		}
+
+		.method private decryptRSAPrivateKey()V {
+			.stack 6;
+			.locals 3;
+
+				L0:	sspush 272;
+					sstore_1;
+				L1:	getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 19;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyData
+					sconst_1;
+					getfield_a_this 5;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_data
+					sconst_0;
+					bspush 16;
+					invokevirtual 54;		// init(Ljavacard/security/Key;B[BSS)V
+					getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 12;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsa_private_encrypted
+					sconst_0;
+					sload_1;
+					getfield_a_this 17;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.decryptedPrivateKey
+					sconst_0;
+					invokevirtual 55;		// doFinal([BSS[BS)S
+					sstore_2;
+				L2:	getfield_a_this 17;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.decryptedPrivateKey
+					sload_2;
+					sconst_1;
+					ssub;
+					baload;
+					sstore_3;
+				L3:	sload_3;
+					sconst_1;
+					if_scmplt L5;
+				L4:	sload_3;
+					bspush 16;
+					if_scmple L6;
+				L5:	sspush 27012;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L6:	return;
+		}
+
+		.method private restoreRSAPrivateKey()V {
+			.stack 4;
+			.locals 0;
+
+				L0:	getfield_a_this 23;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaPrivateKey
+					getfield_a_this 17;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.decryptedPrivateKey
+					sconst_0;
+					sspush 128;
+					invokeinterface 4 34 7;		// javacard/security/RSAPrivateKey
+					getfield_a_this 23;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaPrivateKey
+					getfield_a_this 17;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.decryptedPrivateKey
+					sspush 128;
+					sspush 128;
+					invokeinterface 4 34 6;		// javacard/security/RSAPrivateKey
+					return;
+		}
+
+		.method private createTransactionHash(IBI)S {
+			.stack 6;
+			.locals 0;
+
+				L0:	getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					invokevirtual 52;		// reset()V
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					sload_3;
+					bastore;
+					aload_0;
+					iload_1;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_1;
+					invokespecial 88;		// TheThongMinhSieuThi/TheThongMinhSieuThi.intToBytes(I[BS)V
+					aload_0;
+					iload 4;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_5;
+					invokespecial 88;		// TheThongMinhSieuThi/TheThongMinhSieuThi.intToBytes(I[BS)V
+					getfield_a_this 6;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.balance
+					sconst_0;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					bspush 9;
+					sconst_4;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					bspush 13;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					invokevirtual 46;		// doFinal([BSS[BS)S
+					sreturn;
+		}
+
+		.method private signHash([BSS[BS)S {
+			.stack 6;
+			.locals 3;
+
+				L0:	getstatic_a 94;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.SHA256_HEADER
+					arraylength;
+					sstore 6;
+				L1:	sload 6;
+					sload_3;
+					sadd;
+					sstore 7;
+				L2:	bspush 100;
+					sstore 8;
+				L3:	aload_1;
+					sload_2;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sload 8;
+					sload_3;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getstatic_a 94;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.SHA256_HEADER
+					sconst_0;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					sload 6;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sload 8;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sload 6;
+					sload_3;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					getfield_a_this 24;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaCipher
+					getfield_a_this 23;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaPrivateKey
+					sconst_2;
+					invokevirtual 95;		// init(Ljavacard/security/Key;B)V
+					getfield_a_this 24;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaCipher
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					sload 7;
+					aload 4;
+					sload 5;
+					invokevirtual 55;		// doFinal([BSS[BS)S
+					sreturn;
+		}
+
+		.method private checkPin(Ljavacard/framework/APDU;S)V {
+			.stack 6;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_1;
+					invokevirtual 57;		// getBuffer()[B
+					astore_3;
+				L1:	getfield_b_this 28;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.block_card
+					ifeq L3;
+				L2:	aload_3;
+					sconst_0;
+					sconst_1;
+					bastore;
+					aload_3;
+					sconst_1;
+					sconst_0;
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_2;
+					invokevirtual 82;		// setOutgoingAndSend(SS)V
+					return;
+				L3:	getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					invokevirtual 52;		// reset()V
+					getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					aload_3;
+					sconst_5;
+					sload_2;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					invokevirtual 46;		// doFinal([BSS[BS)S
+					pop;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					getfield_a_this 1;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_hash
+					sconst_0;
+					bspush 32;
+					invokestatic 96;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+					ifeq L7;
+				L4:	aload_0;
+					dup;
+					getfield_b 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+					sconst_1;
+					ssub;
+					s2b;
+					putfield_b 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+					getfield_b_this 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+					ifgt L6;
+				L5:	aload_0;
+					sconst_1;
+					putfield_b 28;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.block_card
+					aload_0;
+					sconst_0;
+					putfield_b 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+				L6:	aload_3;
+					sconst_0;
+					sconst_1;
+					bastore;
+					aload_3;
+					sconst_1;
+					getfield_b_this 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_2;
+					invokevirtual 82;		// setOutgoingAndSend(SS)V
+					return;
+				L7:	aload_0;
+					invokespecial 48;		// TheThongMinhSieuThi/TheThongMinhSieuThi.deriveKeyFromPinHashToAesKeyFromPin()V
+					aload_0;
+					invokespecial 97;		// TheThongMinhSieuThi/TheThongMinhSieuThi.unwrapMasterKeyFromCurrentPin()V
+					getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					sconst_1;
+					bastore;
+					aload_0;
+					sconst_3;
+					putfield_b 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+					aload_3;
+					sconst_0;
+					sconst_0;
+					bastore;
+					aload_3;
+					sconst_1;
+					sconst_3;
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_2;
+					invokevirtual 82;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+		.method private checkCard(Ljavacard/framework/APDU;)V {
+			.stack 3;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_1;
+					invokevirtual 57;		// getBuffer()[B
+					astore_2;
+				L1:	getfield_b_this 28;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.block_card
+					ifeq L3;
+				L2:	aload_2;
+					sconst_0;
+					sconst_2;
+					bastore;
+					goto L6;
+				L3:	getfield_b_this 27;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.initialized
+					ifne L5;
+				L4:	aload_2;
+					sconst_0;
+					sconst_1;
+					bastore;
+					goto L6;
+				L5:	aload_2;
+					sconst_0;
+					sconst_0;
+					bastore;
+				L6:	aload_1;
+					sconst_0;
+					sconst_1;
+					invokevirtual 82;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+		.method private getBalance(Ljavacard/framework/APDU;)V {
+			.stack 5;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					baload;
+					ifne L2;
+				L1:	sspush 25344;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	aload_1;
+					invokevirtual 57;		// getBuffer()[B
+					astore_2;
+				L3:	getfield_a_this 6;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.balance
+					sconst_0;
+					aload_2;
+					sconst_0;
+					sconst_4;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					aload_1;
+					sconst_0;
+					sconst_4;
+					invokevirtual 82;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+		.method private changePin(Ljavacard/framework/APDU;S)V {
+			.stack 6;
+			.locals 6;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_1;
+					invokevirtual 57;		// getBuffer()[B
+					astore_3;
+				L1:	sconst_5;
+					sstore 4;
+				L2:	sconst_m1;
+					sstore 5;
+				L3:	sconst_0;
+					sstore 6;
+				L4:	sload 6;
+					sload_2;
+					if_scmpge L8;
+				L5:	aload_3;
+					sload 4;
+					sload 6;
+					sadd;
+					baload;
+					bspush 46;
+					if_scmpne L7;
+				L6:	sload 6;
+					sstore 5;
+					goto L8;
+				L7:	sinc 6 1;
+					goto L4;
+				L8:	sload 5;
+					ifle L10;
+				L9:	sload 5;
+					bspush 32;
+					if_scmple L11;
+				L10:	sspush 27264;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L11:	sload 5;
+					sstore 6;
+				L12:	sload_2;
+					sload 5;
+					ssub;
+					sconst_1;
+					ssub;
+					sstore 7;
+				L13:	sload 7;
+					bspush 32;
+					if_scmple L15;
+				L14:	sspush 26368;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L15:	getfield_b_this 28;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.block_card
+					ifeq L17;
+				L16:	aload_3;
+					sconst_0;
+					sconst_1;
+					bastore;
+					aload_3;
+					sconst_1;
+					sconst_0;
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_2;
+					invokevirtual 82;		// setOutgoingAndSend(SS)V
+					return;
+				L17:	getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					invokevirtual 52;		// reset()V
+					getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					aload_3;
+					sload 4;
+					sload 6;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					invokevirtual 46;		// doFinal([BSS[BS)S
+					pop;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					getfield_a_this 1;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_hash
+					sconst_0;
+					bspush 32;
+					invokestatic 96;		// javacard/framework/Util.arrayCompare([BS[BSS)B
+					ifeq L21;
+				L18:	aload_0;
+					dup;
+					getfield_b 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+					sconst_1;
+					ssub;
+					s2b;
+					putfield_b 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+					getfield_b_this 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+					ifgt L20;
+				L19:	aload_0;
+					sconst_1;
+					putfield_b 28;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.block_card
+					aload_0;
+					sconst_0;
+					putfield_b 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+				L20:	aload_3;
+					sconst_0;
+					sconst_1;
+					bastore;
+					aload_3;
+					sconst_1;
+					getfield_b_this 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_2;
+					invokevirtual 82;		// setOutgoingAndSend(SS)V
+					return;
+				L21:	aload_0;
+					invokespecial 48;		// TheThongMinhSieuThi/TheThongMinhSieuThi.deriveKeyFromPinHashToAesKeyFromPin()V
+					aload_0;
+					invokespecial 97;		// TheThongMinhSieuThi/TheThongMinhSieuThi.unwrapMasterKeyFromCurrentPin()V
+					sload 4;
+					sload 5;
+					sadd;
+					sconst_1;
+					sadd;
+					sstore 8;
+				L22:	getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					invokevirtual 52;		// reset()V
+					getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					aload_3;
+					sload 8;
+					sload 7;
+					getfield_a_this 1;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_hash
+					sconst_0;
+					invokevirtual 46;		// doFinal([BSS[BS)S
+					pop;
+					aload_0;
+					invokespecial 48;		// TheThongMinhSieuThi/TheThongMinhSieuThi.deriveKeyFromPinHashToAesKeyFromPin()V
+					aload_0;
+					invokespecial 98;		// TheThongMinhSieuThi/TheThongMinhSieuThi.rewrapMasterKeyWithNewPin()V
+					aload_0;
+					sconst_3;
+					putfield_b 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+					getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					sconst_1;
+					bastore;
+					aload_3;
+					sconst_0;
+					sconst_0;
+					bastore;
+					aload_3;
+					sconst_1;
+					sconst_3;
+					bastore;
+					aload_1;
+					sconst_0;
+					sconst_2;
+					invokevirtual 82;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+		.method private setAvatar(Ljavacard/framework/APDU;S)V {
+			.stack 5;
+			.locals 3;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					baload;
+					ifne L2;
+				L1:	sspush 25344;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	aload_1;
+					invokevirtual 57;		// getBuffer()[B
+					astore_3;
+				L3:	aload_3;
+					sconst_2;
+					baload;
+					sspush 255;
+					sand;
+					bspush 8;
+					sshl;
+					aload_3;
+					sconst_3;
+					baload;
+					sspush 255;
+					sand;
+					sor;
+					sstore 4;
+				L4:	sload 4;
+					sload_2;
+					sadd;
+					getfield_a_this 8;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar_plain
+					arraylength;
+					if_scmple L6;
+				L5:	sspush 26368;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L6:	aload_3;
+					sconst_5;
+					getfield_a_this 8;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar_plain
+					sload 4;
+					sload_2;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					sload 4;
+					sload_2;
+					sadd;
+					sstore 5;
+				L7:	sload 5;
+					getfield_s_this 32;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar_plain
+					if_scmple L9;
+				L8:	aload_0;
+					sload 5;
+					putfield_s 32;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar_plain
+				L9:	return;
+		}
+
+		.method private getAvatar(Ljavacard/framework/APDU;)V {
+			.stack 6;
+			.locals 8;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	getfield_s_this 33;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar
+					ifne L2;
+				L1:	sspush 27272;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					baload;
+					ifne L4;
+				L3:	sspush 25344;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L4:	aload_1;
+					invokevirtual 57;		// getBuffer()[B
+					astore_2;
+				L5:	aload_2;
+					sconst_2;
+					baload;
+					sspush 255;
+					sand;
+					bspush 8;
+					sshl;
+					aload_2;
+					sconst_3;
+					baload;
+					sspush 255;
+					sand;
+					sor;
+					sstore_3;
+				L6:	aload_0;
+					invokespecial 80;		// TheThongMinhSieuThi/TheThongMinhSieuThi.ensureMasterKeyReady()V
+					bspush 16;
+					sstore 4;
+				L7:	getfield_s_this 33;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar
+					sload 4;
+					srem;
+					ifne L9;
+				L8:	getfield_s_this 33;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar
+					sload 4;
+					if_scmpge L10;
+				L9:	sspush 27012;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L10:	getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 19;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyData
+					sconst_1;
+					getfield_a_this 9;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_avatar
+					sconst_0;
+					bspush 16;
+					invokevirtual 54;		// init(Ljavacard/security/Key;B[BSS)V
+					getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 7;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar
+					sconst_0;
+					getfield_s_this 33;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar
+					getfield_a_this 8;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar_plain
+					sconst_0;
+					invokevirtual 55;		// doFinal([BSS[BS)S
+					sstore 5;
+				L11:	sload 5;
+					getfield_s_this 33;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar
+					if_scmpeq L13;
+				L12:	sspush 27012;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L13:	getfield_a_this 8;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar_plain
+					sload 5;
+					sconst_1;
+					ssub;
+					baload;
+					sstore 6;
+				L14:	sload 6;
+					sconst_1;
+					if_scmplt L16;
+				L15:	sload 6;
+					sload 4;
+					if_scmple L17;
+				L16:	sspush 27012;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L17:	sload 5;
+					sload 6;
+					ssub;
+					sstore 7;
+				L18:	sload 7;
+					getfield_s_this 32;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar_plain
+					if_scmpeq L20;
+				L19:	sspush 27012;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L20:	sload_3;
+					sload 7;
+					if_scmplt L22;
+				L21:	sspush 27392;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L22:	aload_1;
+					invokevirtual 102;		// setOutgoing()S
+					sstore 8;
+				L23:	sload 7;
+					sload_3;
+					ssub;
+					sstore 9;
+				L24:	sload 8;
+					ifeq L26;
+				L25:	sload 8;
+					sload 9;
+					if_scmple L27;
+				L26:	sload 9;
+					sstore 8;
+				L27:	sload 8;
+					sspush 255;
+					if_scmple L29;
+				L28:	sspush 255;
+					sstore 8;
+				L29:	aload_1;
+					sload 8;
+					invokevirtual 103;		// setOutgoingLength(S)V
+					aload_1;
+					getfield_a_this 8;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar_plain
+					sload_3;
+					sload 8;
+					invokevirtual 104;		// sendBytesLong([BSS)V
+				L30:	goto L37;
+				L31:	astore 5;
+				L32:	aload 5;
+					invokevirtual 41;		// getReason()S
+					sspush 255;
+					sand;
+					sstore 6;
+				L33:	sspush 27904;
+					sload 6;
+					sor;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L34:	goto L37;
+				L35:	astore 5;
+				L36:	sspush 28160;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L37:	return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L10 L30 L31 35;
+				L10 L30 L35 100;
+			}
+		}
+
+		.method private ensureMasterKeyReady()V {
+			.stack 2;
+			.locals 2;
+
+				L0:	getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					baload;
+					ifne L2;
+				L1:	sspush 25344;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	sconst_1;
+					sstore_1;
+				L3:	sconst_0;
+					sstore_2;
+				L4:	sload_2;
+					bspush 16;
+					if_scmpge L8;
+				L5:	getfield_a_this 13;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.master_key
+					sload_2;
+					baload;
+					ifeq L7;
+				L6:	sconst_0;
+					sstore_1;
+					goto L8;
+				L7:	sinc 2 1;
+					goto L4;
+				L8:	sload_1;
+					ifeq L10;
+				L9:	aload_0;
+					invokespecial 97;		// TheThongMinhSieuThi/TheThongMinhSieuThi.unwrapMasterKeyFromCurrentPin()V
+				L10:	return;
+		}
+
+		.method private commitAvatar(Ljavacard/framework/APDU;)V {
+			.stack 6;
+			.locals 5;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					baload;
+					ifne L2;
+				L1:	sspush 25344;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	getfield_s_this 32;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar_plain
+					ifne L4;
+				L3:	sspush 27272;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L4:	aload_0;
+					invokespecial 80;		// TheThongMinhSieuThi/TheThongMinhSieuThi.ensureMasterKeyReady()V
+					bspush 16;
+					sstore_2;
+				L5:	getfield_s_this 32;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar_plain
+					sstore_3;
+				L6:	sload_2;
+					sload_3;
+					sload_2;
+					srem;
+					ssub;
+					sstore 4;
+				L7:	sload 4;
+					ifne L9;
+				L8:	sload_2;
+					sstore 4;
+				L9:	sload_3;
+					sload 4;
+					sadd;
+					sstore 5;
+				L10:	sload 5;
+					getfield_a_this 7;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar
+					arraylength;
+					if_scmple L12;
+				L11:	sspush 26368;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L12:	getfield_a_this 8;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar_plain
+					sload_3;
+					sload 4;
+					sload 4;
+					s2b;
+					invokestatic 53;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					getfield_a_this 26;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.random
+					getfield_a_this 9;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_avatar
+					sconst_0;
+					bspush 16;
+					invokevirtual 47;		// generateData([BSS)V
+				L13:	getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 19;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesKeyData
+					sconst_2;
+					getfield_a_this 9;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_avatar
+					sconst_0;
+					bspush 16;
+					invokevirtual 54;		// init(Ljavacard/security/Key;B[BSS)V
+					getfield_a_this 21;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aesCipher
+					getfield_a_this 8;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar_plain
+					sconst_0;
+					sload 5;
+					getfield_a_this 7;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar
+					sconst_0;
+					invokevirtual 55;		// doFinal([BSS[BS)S
+					pop;
+				L14:	goto L17;
+				L15:	astore 6;
+				L16:	sspush 27648;
+					aload 6;
+					invokevirtual 41;		// getReason()S
+					sspush 255;
+					sand;
+					sor;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L17:	aload_0;
+					sload 5;
+					putfield_s 33;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar
+					getfield_a_this 8;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar_plain
+					sconst_0;
+					sload 5;
+					sconst_0;
+					invokestatic 53;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					return;
+			.exceptionTable {
+				// start_block end_block handler_block catch_type_index
+				L13 L14 L15 35;
+			}
+		}
+
+		.method private checkAvatarStatus(Ljavacard/framework/APDU;)V {
+			.stack 4;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_1;
+					invokevirtual 57;		// getBuffer()[B
+					astore_2;
+				L1:	aload_2;
+					sconst_0;
+					getfield_s_this 32;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar_plain
+					bspush 8;
+					sshr;
+					s2b;
+					bastore;
+					aload_2;
+					sconst_1;
+					getfield_s_this 32;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar_plain
+					s2b;
+					bastore;
+					aload_2;
+					sconst_2;
+					getfield_s_this 33;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar
+					bspush 8;
+					sshr;
+					s2b;
+					bastore;
+					aload_2;
+					sconst_3;
+					getfield_s_this 33;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar
+					s2b;
+					bastore;
+					aload_2;
+					sconst_4;
+					getfield_b_this 27;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.initialized
+					ifeq L3;
+				L2:	sconst_1;
+					goto L4;
+				L3:	sconst_0;
+				L4:	bastore;
+					aload_2;
+					sconst_5;
+					getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					baload;
+					ifeq L6;
+				L5:	sconst_1;
+					goto L7;
+				L6:	sconst_0;
+				L7:	bastore;
+					aload_1;
+					sconst_0;
+					bspush 6;
+					invokevirtual 82;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+		.method private getPublicKey(Ljavacard/framework/APDU;)V {
+			.stack 5;
+			.locals 4;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	getfield_b_this 27;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.initialized
+					ifne L2;
+				L1:	sspush 27013;
+					invokestatic 42;		// javacard/framework/ISOException.throwIt(S)V
+				L2:	aload_1;
+					invokevirtual 57;		// getBuffer()[B
+					astore_2;
+				L3:	getfield_a_this 22;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaPublicKey
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					invokeinterface 3 99 5;		// javacard/security/RSAPublicKey
+					sstore_3;
+				L4:	getfield_a_this 22;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.rsaPublicKey
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sload_3;
+					invokeinterface 3 99 4;		// javacard/security/RSAPublicKey
+					sstore 4;
+				L5:	sconst_0;
+					sstore 5;
+				L6:	aload_2;
+					sload 5;
+					sinc 5 1;
+					sload_3;
+					bspush 8;
+					sshr;
+					s2b;
+					bastore;
+					aload_2;
+					sload 5;
+					sinc 5 1;
+					sload_3;
+					sspush 255;
+					sand;
+					s2b;
+					bastore;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sconst_0;
+					aload_2;
+					sload 5;
+					sload_3;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					sload 5;
+					sload_3;
+					sadd;
+					sstore 5;
+					aload_2;
+					sload 5;
+					sinc 5 1;
+					sload 4;
+					bspush 8;
+					sshr;
+					s2b;
+					bastore;
+					aload_2;
+					sload 5;
+					sinc 5 1;
+					sload 4;
+					sspush 255;
+					sand;
+					s2b;
+					bastore;
+					getfield_a_this 14;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.tempBuffer
+					sload_3;
+					aload_2;
+					sload 5;
+					sload 4;
+					invokestatic 51;		// javacard/framework/Util.arrayCopy([BS[BSS)S
+					pop;
+					sload 5;
+					sload 4;
+					sadd;
+					sstore 5;
+					aload_1;
+					sconst_0;
+					sload 5;
+					invokevirtual 82;		// setOutgoingAndSend(SS)V
+					return;
+		}
+
+		.method private clearCard(Ljavacard/framework/APDU;)V {
+			.stack 6;
+			.locals 1;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_0;
+					sconst_0;
+					putfield_s 30;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_info_plain
+					aload_0;
+					sconst_0;
+					putfield_s 31;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.clen_info
+					aload_0;
+					sconst_0;
+					putfield_s 33;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar
+					aload_0;
+					sconst_0;
+					putfield_s 32;		// short TheThongMinhSieuThi/TheThongMinhSieuThi.len_avatar_plain
+					getfield_a_this 7;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar
+					sconst_0;
+					getfield_a_this 7;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar
+					arraylength;
+					sconst_0;
+					invokestatic 53;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					getfield_a_this 8;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar_plain
+					sconst_0;
+					getfield_a_this 8;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.avatar_plain
+					arraylength;
+					sconst_0;
+					invokestatic 53;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					getfield_a_this 9;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_avatar
+					sconst_0;
+					getfield_a_this 9;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_avatar
+					arraylength;
+					sconst_0;
+					invokestatic 53;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					getfield_a_this 0;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.encrypted_info
+					sconst_0;
+					getfield_a_this 0;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.encrypted_info
+					arraylength;
+					sconst_0;
+					invokestatic 53;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					getfield_a_this 6;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.balance
+					sconst_0;
+					getfield_a_this 6;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.balance
+					arraylength;
+					sconst_0;
+					invokestatic 53;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					getfield_a_this 1;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_hash
+					sconst_0;
+					getfield_a_this 1;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_hash
+					arraylength;
+					sconst_0;
+					invokestatic 53;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					getfield_a_this 3;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.encrypted_master_key
+					sconst_0;
+					getfield_a_this 3;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.encrypted_master_key
+					arraylength;
+					sconst_0;
+					invokestatic 53;		// javacard/framework/Util.arrayFillNonAtomic([BSSB)S
+					pop;
+					sconst_4;
+					newarray 11;
+					dup;
+					sconst_0;
+					bspush 49;
+					bastore;
+					dup;
+					sconst_1;
+					bspush 50;
+					bastore;
+					dup;
+					sconst_2;
+					bspush 51;
+					bastore;
+					dup;
+					sconst_3;
+					bspush 52;
+					bastore;
+					astore_2;
+				L1:	getfield_a_this 25;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.sha256
+					aload_2;
+					sconst_0;
+					sconst_4;
+					getfield_a_this 1;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_hash
+					sconst_0;
+					invokevirtual 46;		// doFinal([BSS[BS)S
+					pop;
+					getfield_a_this 26;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.random
+					getfield_a_this 2;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_salt
+					sconst_0;
+					bspush 16;
+					invokevirtual 47;		// generateData([BSS)V
+					getfield_a_this 26;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.random
+					getfield_a_this 4;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_master
+					sconst_0;
+					bspush 16;
+					invokevirtual 47;		// generateData([BSS)V
+					getfield_a_this 26;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.random
+					getfield_a_this 5;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.aes_iv_data
+					sconst_0;
+					bspush 16;
+					invokevirtual 47;		// generateData([BSS)V
+					aload_0;
+					invokespecial 48;		// TheThongMinhSieuThi/TheThongMinhSieuThi.deriveKeyFromPinHashToAesKeyFromPin()V
+					aload_0;
+					invokespecial 49;		// TheThongMinhSieuThi/TheThongMinhSieuThi.initMasterKeyForNewCard()V
+					aload_0;
+					sconst_0;
+					putfield_b 27;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.initialized
+					aload_0;
+					sconst_0;
+					putfield_b 28;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.block_card
+					aload_0;
+					sconst_3;
+					putfield_b 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+					getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					sconst_0;
+					bastore;
+					return;
+		}
+
+		.method private unblockCard(Ljavacard/framework/APDU;)V {
+			.stack 3;
+			.locals 0;
+
+			.descriptor	Ljavacard/framework/APDU;	0.10;
+
+				L0:	aload_0;
+					sconst_0;
+					putfield_b 28;		// boolean TheThongMinhSieuThi/TheThongMinhSieuThi.block_card
+					aload_0;
+					sconst_3;
+					putfield_b 29;		// byte TheThongMinhSieuThi/TheThongMinhSieuThi.pin_counter
+					getfield_a_this 18;		// reference TheThongMinhSieuThi/TheThongMinhSieuThi.pin_verified
+					sconst_0;
+					sconst_0;
+					bastore;
+					return;
+		}
+
+		.method private bytesToInt([BS)I {
+			.stack 6;
+			.locals 0;
+
+				L0:	aload_1;
+					sload_2;
+					baload;
+					s2i;
+					sipush 255;
+					iand;
+					bipush 24;
+					ishl;
+					aload_1;
+					sload_2;
+					sconst_1;
+					sadd;
+					baload;
+					s2i;
+					sipush 255;
+					iand;
+					bipush 16;
+					ishl;
+					ior;
+					aload_1;
+					sload_2;
+					sconst_2;
+					sadd;
+					baload;
+					s2i;
+					sipush 255;
+					iand;
+					bipush 8;
+					ishl;
+					ior;
+					aload_1;
+					sload_2;
+					sconst_3;
+					sadd;
+					baload;
+					s2i;
+					sipush 255;
+					iand;
+					ior;
+					ireturn;
+		}
+
+		.method private intToBytes(I[BS)V {
+			.stack 6;
+			.locals 0;
+
+				L0:	aload_3;
+					sload 4;
+					iload_1;
+					bipush 24;
+					iushr;
+					i2b;
+					bastore;
+					aload_3;
+					sload 4;
+					sconst_1;
+					sadd;
+					iload_1;
+					bipush 16;
+					iushr;
+					i2b;
+					bastore;
+					aload_3;
+					sload 4;
+					sconst_2;
+					sadd;
+					iload_1;
+					bipush 8;
+					iushr;
+					i2b;
+					bastore;
+					aload_3;
+					sload 4;
+					sconst_3;
+					sadd;
+					iload_1;
+					i2b;
+					bastore;
+					return;
+		}
+
+	}
+
+}

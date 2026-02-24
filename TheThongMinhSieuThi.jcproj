@@ -1,0 +1,8 @@
+<JavaCardProject name="TheThongMinhSieuThi">
+<USER>
+<PKG name="TheThongMinhSieuThi" aid="11 22 33 44 55" major="1" minor="0">
+<APPLET aid="11 22 33 44 55 01" instanceaid="" parameter="" authority="" privileges="" index="6064" name="TheThongMinhSieuThi"/>
+</PKG>
+<Libs/>
+</USER>
+</JavaCardProject>
